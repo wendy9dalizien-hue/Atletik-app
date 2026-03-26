@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athletique Champions Virtuelle</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        .screen { display: none; width: 100%; min-height: 100vh; position: relative; }
+        .active { display: flex; flex-direction: column; align-items: center; }
+
+        /* Foto 1 - Welcome */
+#screen1 { 
+    background: url('foto1.png') no-repeat center; 
+    background-size: cover; 
+    justify-content: flex-end; 
+    padding-bottom: 50px; 
+}
+
+        .btn-kontinye { padding: 15px 40px; font-size: 20px; background: white; border: 2px solid #000; border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+        /* Foto 2 - Enskripsyon */
+#screen2 { 
+    background: url('foto2.png') no-repeat center; 
+    background-size: cover; 
+    justify-content: center; 
+}
+
+        .form-box { background: white; padding: 20px; border-radius: 15px; width: 85%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .input-group { margin-bottom: 10px; }
+        input[type="text"], input[type="password"], input[type="email"], input[type="date"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 15px 0; font-size: 14px; }
+        .btn-anrejistre { width: 100%; padding: 12px; background: linear-gradient(to bottom, #3498db, #2980b9); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+
+        /* Foto 3 - Dashboard */
+        #screen3 { background: #fff; }
+.header-img {
+	width: 100%;
+	height: 300px;
+	/* Ou ka ajiste wotè a */
+	background: url('foto3.png') no-repeat center;
+	background-size: cover;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+}
+        .menu-icon { position: absolute; top: 20px; left: 20px; font-size: 30px; cursor: pointer; background: white; padding: 5px 10px; border-radius: 5px; }
+        .main-buttons { width: 90%; margin-top: 20px; }
+        .action-btn { width: 100%; padding: 15px; margin-bottom: 10px; border: 1px solid #ddd; background: white; border-radius: 8px; font-weight: bold; text-transform: uppercase; color: #2c3e50; }
+
+        /* Foto 4 - Menu */
+#screen4 { 
+    background: url('foto4.png') no-repeat center; 
+    background-size: cover; 
+    padding-top: 20px; 
+}
+
+        .menu-item { width: 90%; background: white; padding: 15px; margin-bottom: 10px; border-radius: 10px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logout { color: red; }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="screen active">
+        <button class="btn-kontinye" onclick="showScreen('screen2')">Kontinye</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <div class="form-box">
+            <div class="input-group"><input type="text" id="nom" placeholder="Nom"></div>
+            <div class="input-group"><input type="text" id="prenom" placeholder="Prenom"></div>
+            <div class="input-group"><input type="date" id="dat_nesans"></div>
+            <div class="input-group"><input type="text" id="username" placeholder="Nom utilisateur"></div>
+            <div class="input-group"><input type="password" placeholder="Mode passe"></div>
+            <div class="input-group"><input type="email" placeholder="Gmail"></div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="acepte">
+                <label for="acepte">asepte tout kondisyon yo</label>
+            </div>
+            
+            <button class="btn-anrejistre" onclick="valideEnskripsyon()">anrejistre</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div class="header-img">
+            <div class="menu-icon" onclick="showScreen('screen4')">☰</div>
+            <h2>JWE MATCH</h2>
+        </div>
+        <div class="main-buttons">
+            <button class="action-btn">KREYE CHANPIONA</button>
+            <button class="action-btn">PATISIPE NAN CHANPIONA</button>
+            <button class="action-btn">JWE AMIKAL</button>
+            <button class="action-btn">GADE MATCH LIVE</button>
+            <button class="action-btn">APWOPO DE NOUS</button>
+        </div>
+    </div>
+
+    <div id="screen4" class="screen">
+        <div class="menu-item" onclick="showScreen('screen3')"><strong>← Retounen</strong></div>
+        <div class="menu-item">👤 Information personalle</div>
+        <div class="menu-item">📊 Statistique</div>
+        <div class="menu-item">🏆 Trophée</div>
+        <div class="menu-item">💬 Réseau sociaux</div>
+        <div class="menu-item logout" onclick="showScreen('screen1')">⭕ Déconnecte</div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            // Kache tout ekran yo
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            // Montre sa nou vle a
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function valideEnskripsyon() {
+            const nom = document.getElementById('nom').value;
+            const check = document.getElementById('acepte').checked;
+
+            if(nom === "") {
+                alert("Tanpri ranpli non ou!");
+                return;
+            }
+            if(!check) {
+                alert("Ou dwe asepte kondisyon yo anvan!");
+                return;
+            }
+            
+            // Si tout bagay ok
+            showScreen('screen3');
+        }
+    </script>
+</body>
+</html>
+	
